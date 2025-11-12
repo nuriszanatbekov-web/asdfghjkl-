@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Окурмен — IT Журнал</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background-color: #ffffff;
+            color: #111;
+        }
+
+        header {
+            background: linear-gradient(90deg, #009fe3, #ffcc00);
+            color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.6em;
+            color: #000;
+        }
+
+        .login-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="password"] {
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #009fe3;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #007bb8;
+        }
+
+        main {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .groups {
+            width: 80%;
+            background-color: #f9f9f9;
+            border: 2px solid #ffcc00;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .group {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        .group h2 {
+            color: #009fe3;
+        }
+
+        .student {
+            margin-left: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student span {
+            flex: 1;
+        }
+
+        .add-section {
+            margin-top: 15px;
+        }
+
+        .add-section input {
+            margin-right: 10px;
+            padding: 4px 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #000;
+        }
+
+        .readonly {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .message {
+            text-align: center;
+            color: #ff0000;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Окурмен — IT Журнал</h1>
+        <div class="login-box">
+            <input type="password" id="adminPass" placeholder="Введите пароль">
+            <button onclick="checkPassword()">Войти</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="message" class="message"></div>
+        <div class="groups" id="groupContainer">
+            <div class="group">
+                <h2>Группа A</h2>
+                <div class="student"><span>Иван Иванов</span><span>Оценка: 5</span></div>
+                <div class="student"><span>Мария Петрова</span><span>Оценка: 4</span></div>
+                <div class="add-section">
+                    <input type="text" placeholder="Имя студента">
+                    <input type="text" placeholder="Оценка">
+                    <button>Добавить</button>
+                </div>
+            </div>
+
+            <div class="group">
+                <h2>Группа B</h2>
+                <div class="student"><span>Алексей Смирнов</span><span>Оценка: 5</span></div>
+                <div class="student"><span>Ольга Соколова</span><span>Оценка: 3</span></div>
+                <div class="add-section">
+                    <input type="text" placeholder="Имя студента">
+                    <input type="text" placeholder="Оценка">
+                    <button>Добавить</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Учись с нами и умней ✨
+    </footer>
+
+    <script>
+        const ADMIN_PASSWORD = "okurmen123";
+
+        function checkPassword() {
+            const input = document.getElementById("adminPass").value;
+            const groups = document.getElementById("groupContainer");
+            const message = document.getElementById("message");
+
+            if (input === ADMIN_PASSWORD) {
+                groups.classList.remove("readonly");
+                message.textContent = "Добро пожаловать, администратор!";
+                message.style.color = "#009fe3";
+            } else {
+                groups.classList.add("readonly");
+                message.textContent = "Неправильный пароль. Доступ только для просмотра.";
+                message.style.color = "#ff0000";
+            }
+        }
+    </script>
+</body>
+</html>

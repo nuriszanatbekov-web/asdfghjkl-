@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Окуучулар тизмеси</h2>
+
+<a href="/students/add/">➕ Окуучу кошуу</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Аты</th>
+        <th>Телефон</th>
+        <th>Группа</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.phone }}</td>
+        <td>{{ s.group }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
